@@ -47,7 +47,7 @@ flowchart TD
     CLASS --> SUM[summarization<br/>Resumo em uma frase]
     ENT --> END([Saída: State mesclado])
     SUM --> END
-
+```
 
 ### Cadeia de validação do fallback (`classify_fallback.py`)
 
@@ -60,9 +60,9 @@ flowchart LR
     GEMINI -->|Erro / Inválido| GROK[3. Grok<br/>Fallback 2]
     GROK -->|Válido| OK
     GROK -->|Erro / Inválido| SAFE([Fallback Padrão Seguro])
+```
 
-
-`bash
+```bash
 uv add langgraph langchain-core langchain-ollama
 uv run python classify.py
 
@@ -71,3 +71,4 @@ uv run python classify_parallel.py
 
 uv add langgraph langchain-core langchain-ollama langchain-google-genai langchain-groq pydantic
 uv run python classify_fallback.py
+```
