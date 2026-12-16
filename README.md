@@ -13,6 +13,13 @@
 
 Este projeto implementa um fluxo de processamento de texto construído com **LangGraph** e **LangChain**, evoluindo de uma execução sequencial simples para um grafo com execução paralela e fallback resiliente entre modelos. O pipeline recebe um texto de entrada e preenche um estado tipado (`State`) com **classificação** (`Notícia`, `Blog`, `Pesquisa`, `Outro`), **entidades nomeadas** (`Pessoa`, `Organização`, `Local`) e **resumo curto**. A estratégia prioriza execução local via **Ollama** (`gemma4:e4b`) e, nos estágios com fallback e saída estruturada, faz transição automática para **Gemini Flash** e **Grok** caso ocorram erros ou respostas inválidas.
 
+O diferencial não é simplesmente classificar texto. É a comparação de três abordagens:
+1. Execução sequencial.
+2. Execução paralela de extração de entidades e sumarização.
+3. Fallback entre modelos locais e provedores de nuvem.
+
+O fluxo trabalha com classificação de conteúdo, reconhecimento de entidades nomeadas e resumo. Também utiliza estado tipado, schemas Pydantic e validação de saída estruturada.
+   
 ---
 
 ## Objetivos
